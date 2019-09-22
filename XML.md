@@ -1,5 +1,3 @@
-# XML
-
 Alle Methoden beziehen sich auf die editXML.scala - Klasse.
 
 ## Funktionen
