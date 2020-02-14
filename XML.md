@@ -11,12 +11,12 @@ Alle Methoden beziehen sich auf die editXML.scala - Klasse.
 ```
 val xml = new editXML()
 
-xml.addElem(<device id="test1234"><name>Lampe</name></device>, "test1234")
+xml.addElem(<device id="test1234"><name>lamp</name></device>, "test1234")
 
 xml.loadObject("test1234") 
-scala:   scala.xml.NodeSeq: <device id="test1234"><name>Lampe</name></device>
+scala:   scala.xml.NodeSeq: <device id="test1234"><name>lamp</name></device>
 
-xml.saveObject(<device id="test1234"><name>Lampe</name><type>433</type></device>, "test1234")
+xml.saveObject(<device id="test1234"><name>lamp</name><type>433</type></device>, "test1234")
 
 xml.removeObject("test1234")
 ```
