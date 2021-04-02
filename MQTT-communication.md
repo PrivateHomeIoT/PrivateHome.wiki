@@ -18,7 +18,7 @@
 * transmits configuration of the ESP    
 * setupID is the ID entered in the initial setup 
 * transmits always the entire configuration
-* inputs are actually not implemented, but has to be send with the     
+* inputs are actually not implemented, but has to be send with the message  
 * message protocol: ```{"randomCode":<randomCode with 10 chars [a-Z0-9]>, "outputs":[{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1024>}, ...], "inputs":[{"pin":<pinNumber as uInt8_t>, "analog": <true/false>}, ...]}```
 
 ## MQTT-Subscriptions of the server
