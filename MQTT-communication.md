@@ -2,7 +2,6 @@
 
 ## General information
 * Every message is encrypted with AES 128bit CBC --> random IVs
-* Encrypted messages are Base64 encoded Strings
 * general message structure: ```<16 byte IV><encrypted message>```
 
 ## MQTT-Subscriptions of the ESP
