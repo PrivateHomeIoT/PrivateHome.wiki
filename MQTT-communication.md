@@ -12,7 +12,7 @@
 * only output available
 * random code changes when the ESP or the server reboots
 * random code can be changed with a setup message
-* message protocol: ```{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1024>}```
+* message protocol: ```{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1023>}```
 
 ##### ```home/setup/<setupID ([a-Z0-9]) with 5 digits>```
 * transmits configuration of the ESP    
