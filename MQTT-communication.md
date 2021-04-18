@@ -1,0 +1,34 @@
+# MQTT communication (only for interested people)
+
+## General information
+* Every message is encrypted with AES 128bit CBC --> random IVs
+* general message structure: ```<16 byte IV><encrypted message>```
+* transmitted as a bytearray
+
+## MQTT-Subscriptions of the ESP
+
+##### ```home/switch/cmd/<randomCode with 10 chars [a-Z0-9]>```
+* transmits control signals
+* only output available
+* random code changes when the ESP or the server reboots
+* random code can be changed with a setup message
+* message protocol: ```{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1023>}```
+
+##### ```home/setup/<setupID ([a-Z0-9]) with 5 digits>```
+* transmits configuration of the ESP    
+* setupID is the ID entered in the initial setup 
+* transmits always the entire configuration
+* inputs are actually not implemented, but has to be send with the message  
+* message protocol: ```{"randomCode":<randomCode with 10 chars [a-Z0-9]>, "outputs":[{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1024>}, ...], "inputs":[{"pin":<pinNumber as uInt8_t>, "analog": <true/false>}, ...]}```
+
+## MQTT-Subscriptions of the server
+
+##### ```home/status/<randomCode with 10 chars [a-Z0-9]>```
+* ability for receiving sensor values
+* response of the ESP to output changes
+* message protocol: ```{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1024>}```
+
+##### ```home/setupRequest/<setupID ([a-Z0-9]) with 5 digits>```
+* send by the ESP to get the config
+* server sends config
+* message content is the setupID
