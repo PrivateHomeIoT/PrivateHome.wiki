@@ -38,8 +38,8 @@
 5. sends user credentials if they are correct 
 6. Server authentication will send a SessionID along with 
 
-Message for pass Auth ```{"auth":"pass", "username":<username>, "pass":<password>}```
-Message for SessionID Auth ```{"auth":"ID", "sessionID":<sessionID>}```
+- Message for pass Auth ```{"auth":"pass", "username":<username>, "pass":<password>}```
+- Message for SessionID Auth ```{"auth":"ID", "sessionID":<sessionID>}```
 
 Server answer: ```{"auth":<authtype>, "authenticated":<true/false>(, "sessionID":<sessionId>)}``` (if true)
 
