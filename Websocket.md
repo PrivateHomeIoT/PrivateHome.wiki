@@ -29,6 +29,20 @@
 - getController Args: ```[{"masterId":<masterId>, "name":<name>}]```
 - ```"error":{"error":"msg","exeption":"Stacktrace"}```
 
+## Authentication
+![Authflow German](Auth.png)
+1. Connect to server
+2. if client has a SessionID sends it to the server else step 4
+3. If SessionID is valid on the server you are authenticated else
+4. Client shows password dialog
+5. sends user credentials if they are correct 
+6. Server authentication will send a SessionID along with 
+
+Message for pass Auth ```{"auth":"pass", "username":<username>, "pass":<password>}```
+Message for SessionID Auth ```{"auth":"ID", "sessionID":<sessionID>}```
+
+Server answer: ```{"auth":<authtype>, "authenticated":<true/false>(, "sessionID":<sessionId>)}``` (if true)
+
 
 ## Planned
 - settingsMain Args: ```{setting:"SettingsName", value:"value"}```
