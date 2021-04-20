@@ -3,7 +3,8 @@
 ## General information
 * Every message is encrypted with AES 128bit CBC --> random IVs
 * general message structure: ```<16 byte IV><encrypted message>```
-* transmitted as a bytearray
+* The ESPFirmware expects to get a uint8_t* or byte* as MQTT-message.
+* The server gets a comma-seperated array of ints between 0 and 255.
 
 ## MQTT-Subscriptions of the ESP
 
