@@ -20,14 +20,35 @@
 * setupID is the ID entered in the initial setup 
 * transmits always the entire configuration
 * inputs are actually not implemented, but has to be send with the message  
-* message protocol: ```{"randomCode":<randomCode with 10 chars [a-Z0-9]>, "outputs":[{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1024>}, ...], "inputs":[{"pin":<pinNumber as uInt8_t>, "analog": <true/false>}, ...]}```
+* other allows you to add additional config values for that specific type 
+* message protocol: 
+```
+{"randomCode":<randomCode with 10 chars [a-Z0-9]>, 
+ "outputs":[{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1023>}, ...], 
+ "inputs":[{"pin":<pinNumber as uInt8_t>, "inputType": <EnumKey as Int>}, ...], 
+ "other":[{"id": <id as uInt8_t>, "otherType": <EnumKey as Int>, ...}, ...]}
+```
+
+### Enum inputType
+```
+digital = 0
+analog  = 1
+```
+
+### Enum otherType
+```
+generic = 0
+mhzSend = 1
+mhzRecive = 2
+ultrasonicDistance = 3
+```
 
 ## MQTT-Subscriptions of the server
 
 ##### ```home/status/<randomCode with 10 chars [a-Z0-9]>```
 * ability for receiving sensor values
 * response of the ESP to output changes
-* message protocol: ```{"pin":<pinNumber as uInt8_t>, "value": <value as int 0...1024>}```
+* message protocol: ```{"pin":<pinNumber as uInt8_t>, "value": <value as decimal 0.0>)```
 
 ##### ```home/setupRequest/<setupID ([a-Z0-9]) with 5 digits>```
 * send by the ESP to get the config
